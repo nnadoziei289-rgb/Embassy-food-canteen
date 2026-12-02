@@ -1,0 +1,6 @@
+{
+  "name": "Embassy Food Canteen — Osogbo",
+  "description": "Authentic Yoruba delicacies, signature Amala & Abula, VIP dining reservations, and online ordering at Jaleyemi Junction, Osogbo, Osun State, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

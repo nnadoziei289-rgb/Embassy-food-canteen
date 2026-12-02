@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Yoruba Editorial Palette */
+  --color-paper: #FAF5EC;
+  --color-paper-soft: #F3EAD9;
+  --color-sand: #F4E9D6;
+  --color-card: #FFFDF9;
+  --color-charcoal: #1D1917;
+  --color-charcoal-muted: #59504A;
+  --color-chili: #A61C24;
+  --color-chili-hover: #84141B;
+  --color-chili-tint: #F9ECED;
+  --color-leaf: #2F5D46;
+  --color-leaf-deep: #193B2C;
+  --color-leaf-tint: #EEF4F0;
+  --color-palm: #D95D16;
+  --color-palm-text: #B8450D;
+  --color-palm-tint: #FFF3E8;
+  --color-ochre: #9A5708;
+  --color-ochre-gold: #F4B254;
+  --color-rule: rgba(29, 25, 23, 0.12);
+  --color-rule-strong: rgba(29, 25, 23, 0.22);
+
+  /* 8px Base Spacing Scale */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Consistent Radii */
+  --radius-card: 12px;
+  --radius-chip: 999px;
+  --radius-btn: 10px;
+  --radius-media: 10px;
+
+  /* Motion Tokens */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 150ms;
+  --duration-filter: 200ms;
+  --duration-reveal: 480ms;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-paper);
+    line-height: 1.5;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--color-charcoal);
+    background-color: var(--color-paper);
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #root {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-chili);
+    outline-offset: 2px;
+  }
+}
+
+/* Hidden scrollbar for horizontal snap tablists and chip strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll-triggered reveal (once-only via IntersectionObserver; compositor-only) */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+}
+
+.reveal-block[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Filter crossfade transition (200ms opacity + micro-translate) */
+.menu-filter-fade {
+  transition:
+    opacity var(--duration-filter) var(--ease-editorial),
+    transform var(--duration-filter) var(--ease-editorial);
+}
+
+/* Editorial link underline using compositor transform scaleX */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-micro) var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Button press feedback (scale 0.97) */
+.menu-btn {
+  transition:
+    transform var(--duration-micro) var(--ease-editorial),
+    background-color var(--duration-micro) var(--ease-editorial),
+    border-color var(--duration-micro) var(--ease-editorial),
+    color var(--duration-micro) var(--ease-editorial);
+}
+
+.menu-btn:hover:not(:disabled) {
+  transform: none;
+}
+
+.menu-btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+}
+
+/* Cart badge bump animation on add (~300ms) */
+@keyframes cartBadgeBump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cart-badge-bump {
+  animation: cartBadgeBump 300ms var(--ease-editorial);
+}
+
+/* Pure CSS modal & drawer entry transitions */
+@keyframes modalRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-rise-in {
+  animation: modalRiseIn 220ms var(--ease-editorial) forwards;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.7;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-slide-in {
+  animation: drawerSlideIn 250ms var(--ease-editorial) forwards;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-fade-in {
+  animation: panelFadeIn 220ms var(--ease-editorial) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

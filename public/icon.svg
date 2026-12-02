@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#FAF5EC" />
+  <circle cx="256" cy="256" r="218" fill="#FFFFFF" stroke="#3D2222" stroke-opacity="0.18" stroke-width="10" />
+  <path d="M225 78 C332 68, 418 134, 398 256 C392 178, 326 112, 226 102 Z" fill="#3D2222" />
+  <path d="M74 236 C68 358, 188 438, 344 364 C202 406, 98 346, 86 236 Z" fill="#E5AD45" />
+  <g transform="translate(178, 154) rotate(-10)">
+    <path d="M-64 8 C-92 -8, -88 -52, -48 -56 C-40 -84, 12 -88, 28 -60 C68 -64, 88 -24, 60 4 L48 28 L-52 28 Z" fill="#E5AD45" stroke="#3D2222" stroke-width="10" stroke-linejoin="round" />
+    <path d="M-54 24 C-20 16, 20 16, 54 24 L48 44 C16 36, -16 36, -48 44 Z" fill="#E5AD45" stroke="#3D2222" stroke-width="8" stroke-linejoin="round" />
+    <path d="M-50 44 C-16 32, 16 32, 50 44 L54 66 C18 50, -18 50, -54 66 Z" fill="#3D2222" />
+  </g>
+  <text x="86" y="308" fill="#3D2222" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="96">Embassy</text>
+</svg>
